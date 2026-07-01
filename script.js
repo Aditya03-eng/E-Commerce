@@ -1,64 +1,86 @@
-const products = [
-{
-    name:"Laptop",
-    price:65000,
-    image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300"
-},
-{
-    name:"Smartphone",
-    price:25000,
-    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300"
-},
-{
-    name:"Headphones",
-    price:3500,
-    image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300"
-},
-{
-    name:"Smart Watch",
-    price:5000,
-    image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300"
-},
-{
-    name:"Camera",
-    price:45000,
-    image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300"
-},
-{
-    name:"Speaker",
-    price:4000,
-    image:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=300"
-}
-];
-const container = document.getElementById("productContainer");
-function displayProducts(productList){
-    container.innerHTML="";
-    productList.forEach(product=>{
-        container.innerHTML+=`
-        <div class="card">
-            <img src="${product.image}" alt="${product.name}">
-            <div class="card-content">
-                <h3>${product.name}</h3>
-                <p class="price">₹${product.price}</p>
-                <button onclick="addToCart('${product.name}')">
-                    Add to Cart
-                </button>
-            </div>
-        </div>
-        `;
+javascript
+let cartCount = 0;
+let cartIcon = document.querySelector(".fa-cart-shopping");
+let addButtons = document.querySelectorAll(".product-card button");
+let shopButton = document.querySelector(".hero button");
+let searchIcon = document.querySelector(".fa-search");
+let loginButton = document.querySelector(".login-btn");
+
+for(let i = 0; i < addButtons.length; i++){
+    addButtons[i].addEventListener("click", function(){
+        cartCount++;
+        cartIcon.innerHTML = `<sup>${cartCount}</sup>`;
+        alert("Product added to cart!");
     });
 }
-displayProducts(products);
-document.getElementById("search").addEventListener("keyup",function(){
-    let value=this.value.toLowerCase();
-    let filtered=products.filter(product=>
-        product.name.toLowerCase().includes(value)
-    );
-    displayProducts(filtered);
+
+shopButton.addEventListener("click", function(){
+    document.getElementById("products").scrollIntoView({
+        behavior:"smooth"
+    });
 });
-function addToCart(name){
-    let cart=JSON.parse(localStorage.getItem("cart")) || [];
-    cart.push(name);
-    localStorage.setItem("cart",JSON.stringify(cart));
-    alert(name+" added to cart!");
+
+searchIcon.addEventListener("click", function(){
+    let productName = prompt("Enter product name");
+    if(productName == "" || productName == null){
+        return;
+    }
+    let products = document.querySelectorAll(".product-card");
+    let found = false;
+    for(let i = 0; i < products.length; i++){
+        let name = products[i].querySelector("h3").innerText;
+        if(name.toLowerCase().includes(productName.toLowerCase())){
+            products[i].style.border = "3px solid blue";
+            products[i].scrollIntoView({
+                behavior:"smooth"
+            });
+            found = true;
+            break;
+        }
+    }
+
+    if(found == false){
+        alert("Product not found!");
+    }
+});
+
+let form = document.querySelector("form");
+form.addEventListener("submit", function(event){
+    event.preventDefault();
+    let email = document.querySelector("input").value;
+    if(email == ""){
+        alert("Please enter your email.");
+    }
+    else{
+        alert("Thank you for subscribing!");
+        form.reset();
+    }
+
+});
+
+loginButton.addEventListener("click", function(){
+    alert("Login page will be added soon.");
+});
+
+let categoryCards = document.querySelectorAll(".card");
+for(let i = 0; i < categoryCards.length; i++){
+    categoryCards[i].addEventListener("click", function(){
+        let category = this.querySelector("h3").innerText;
+        alert("You selected " + category);
+    });
 }
+
+let year = new Date().getFullYear();
+document.querySelector(".copyright").innerHTML =
+"© " + year + " ShopEase. All Rights Reserved.";
+
+let products = document.querySelectorAll(".product-card");
+for(let i = 0; i < products.length; i++){
+    products[i].addEventListener("mouseenter", function(){
+        this.style.boxShadow = "0px 5px 20px rgba(0,0,0,0.3)";
+    });
+    products[i].addEventListener("mouseleave", function(){
+        this.style.boxShadow = "0px 2px 10px rgba(0,0,0,0.1)";
+    });
+}
+
